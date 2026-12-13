@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>חריטה בהתאמה אישית | T‑Art</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./engraving.css">
+  <script src="./engraving.js" type="module"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-row">
+      <a class="brand" href="../index.html">T‑Art</a>
+      <a href="../index.html#cat-laser-engraving">חזרה לגלריית החריטות</a>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <p class="demo">גרסת פיתוח · העצים ואזורי החריטה מוצגים לצורך בדיקה</p>
+      <h1>חריטה בהתאמה אישית</h1>
+      <p>בחרו מה תרצו לחרוט, ראו איך זה יכול להיראות ושלחו לטל בקשה להצעת מחיר.</p>
+    </div>
+    <section aria-label="בחירת מסלול" class="routes">
+      <div class="route-group">
+        <h2>סיפור שנשאר</h2>
+        <div class="route-buttons">
+          <button type="button" data-route="personal" aria-pressed="false" aria-controls="quote-layout">תמונה אישית</button>
+          <button type="button" data-route="design" aria-pressed="false" aria-controls="quote-layout">עיצוב של T‑Art</button>
+        </div>
+      </div>
+      <div class="route-group">
+        <h2>משהו לקחת מהערב הזה</h2>
+        <div class="route-buttons">
+          <button type="button" data-route="event" aria-pressed="false" aria-controls="quote-layout">מזכרת לאירוע</button>
+        </div>
+      </div>
+    </section>
+    <p class="initial-help"><a class="help" data-help target="_blank" rel="noopener">צריכים עזרה? דברו עם טל בוואטסאפ</a></p>
+    <noscript><p>כדי להכין הדמיה יש להפעיל JavaScript בדפדפן.</p></noscript>
+    <div id="quote-layout" class="quote-layout" hidden>
+      <form id="quote" class="panel">
+        <h2 id="route-title" tabindex="-1"></h2>
+        <div id="product-fields" hidden>
+          <label for="product">מזכרת</label>
+          <select id="product" required></select>
+          <a class="help" id="own-item" target="_blank" rel="noopener">יש לי פריט משלי</a>
+        </div>
+        <div id="wood-fields" hidden>
+          <label for="wood">סוג עץ</label>
+          <select id="wood" required></select>
+        </div>
+        <div id="size-fields" hidden>
+          <label for="size">מידה משוערת</label>
+          <input id="size" type="text" maxlength="60" placeholder="לדוגמה 15 × 20 ס״מ" required>
+        </div>
+        <div id="placement-fields" hidden>
+          <fieldset>
+            <legend>מיקום וכיוון החריטה</legend>
+            <div id="placements" class="placements"></div>
+          </fieldset>
+        </div>
+        <div id="content-fields" hidden>
+          <label for="content-type">מה תרצו לחרוט?</label>
+          <select id="content-type" required></select>
+        </div>
+        <div id="file-fields" hidden>
+          <label for="image">תמונה, כתב יד או לוגו</label>
+          <input id="image" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="file-help file-status">
+          <small id="file-help">קובץ JPG, PNG או WebP עד 10 MB. התמונה נשארת במכשיר עד שתבחרו לשתף אותה.</small>
+          <p id="file-status" class="file-status" aria-live="polite"></p>
+          <a class="help" data-help target="_blank" rel="noopener">צריכים עזרה בהעלאה? דברו עם טל</a>
+        </div>
+        <div id="text-fields" hidden>
+          <label for="engraving-text">המשפט לחריטה</label>
+          <textarea id="engraving-text" rows="3" maxlength="160" required></textarea>
+        </div>
+        <div id="design-fields" hidden>
+          <label for="design">עיצוב של T‑Art</label>
+          <select id="design" required></select>
+        </div>
+        <button class="button secondary" type="submit">עדכון הדמיה וסיכום</button>
+      </form>
+      <section class="panel preview" aria-labelledby="preview-title">
+        <h2 id="preview-title">הדמיית החריטה</h2>
+        <figure>
+          <canvas id="preview" width="1000" height="680" role="img" aria-label="הדמיית החריטה"></canvas>
+          <figcaption>הדמיה להמחשה בלבד. המראה הסופי תלוי בעץ, בתוכן ובמיקום החריטה.</figcaption>
+        </figure>
+        <a class="help" data-help target="_blank" rel="noopener">מתלבטים לגבי ההדמיה? דברו עם טל</a>
+        <p id="preview-status" aria-live="polite"></p>
+        <div id="summary" hidden>
+          <h3>סיכום הבקשה</h3>
+          <dl id="summary-details"></dl>
+          <p id="attachment-help"></p>
+          <div class="actions">
+            <button class="button secondary" type="button" id="download">שמירת ההדמיה</button>
+            <button class="button secondary" type="button" id="share" hidden>שיתוף ההדמיה והבקשה</button>
+            <a class="button whatsapp" id="send" target="_blank" rel="noopener">בקשת הצעת מחיר בוואטסאפ</a>
+          </div>
+          <p id="share-status" aria-live="polite"></p>
+          <p>טל יבדוק את הבקשה ויחזור אליכם עם פרטים והצעת מחיר.</p>
+          <a class="help" data-help target="_blank" rel="noopener">יש לכם שאלה לפני השליחה? דברו עם טל</a>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
